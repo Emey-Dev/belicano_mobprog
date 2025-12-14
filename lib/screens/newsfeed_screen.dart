@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '/widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -8,7 +8,7 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       // GENERAL ENHEANCEMENT******
-      // ENHANCEMENT #1*****
+      // ENHANCEMENT #1***** lab 2
       children: const [
         NewsFeedCard(
           userName: 'Mark Antonio Belicano',

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:belicano_mobprog/constants.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_font.dart';
 
@@ -19,10 +20,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    //ENHANCEMENT #2*****
-    //ENHANCEMENT #4*****
-    String appBarTitle = _selectedIndex == 0 ? 'facebark' : 'Notifications';
-    Color titleColor = _selectedIndex == 0 ? FB_PRIMARY : FB_DARK_BLUE;
+    //ENHANCEMENT #2***** lab 2
+    //ENHANCEMENT #4***** lab 2
+    String appBarTitle = _selectedIndex == 0
+        ? 'facebark'
+        : _selectedIndex == 1
+        ? 'Notifications'
+        //ENHANCEMENT #1***** lab 3
+        : 'Mark Antonio A. Belicano';
+    Color titleColor = _selectedIndex == 0
+        ? FB_PRIMARY
+        : _selectedIndex == 1
+        ? FB_DARK_BLUE
+        : FB_PRIMARY;
 
     return Scaffold(
       appBar: AppBar(
@@ -38,7 +48,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen(), NotificationScreen()],
+        children: const <Widget>[
+          NewsFeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -55,17 +69,17 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          //ENHANCEMENT #3*****
+          //ENHANCEMENT #3***** lab 2
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
-        currentIndex: _selectedIndex.clamp(0, 1),
+        currentIndex: _selectedIndex,
       ),
     );
   }
 
   void _onTappedBar(int value) {
-    if (value >= 0 && value <= 1) {
+    if (value >= 0 && value <= 2) {
       setState(() {
         _selectedIndex = value;
       });
