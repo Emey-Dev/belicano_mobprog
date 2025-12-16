@@ -53,7 +53,7 @@ class NewsFeedCard extends StatelessWidget {
                         SizedBox(width: ScreenUtil().setWidth(3)),
                         Icon(
                           Icons.public,
-                          color: Colors.grey,
+                          color: FB_PRIMARY,
                           size: ScreenUtil().setSp(15),
                         ),
                       ],
@@ -73,12 +73,12 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(10)),
             hasImage == true
-                ? setFeedImage() //ENHANCEMENT #3 
+                ? setFeedImage() //ENHANCEMENT #3
                 : SizedBox(height: ScreenUtil().setHeight(1)),
-            setFeedInteraction(), //ENHANCEMENT #2 
+            setFeedInteraction(), //ENHANCEMENT #2
             Row(
               children: [
-                setProfile(30), //ENHANCEMENT #1 
+                setProfile(30), //ENHANCEMENT #1
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
                   padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),

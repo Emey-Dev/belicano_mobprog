@@ -29,14 +29,14 @@ class _HomeScreenState extends State<HomeScreen> {
         //ENHANCEMENT #1***** lab 3
         : 'Mark Antonio A. Belicano';
     Color titleColor = _selectedIndex == 0
-        ? FB_PRIMARY
+        ? FB_TEXT_COLOR_WHITE
         : _selectedIndex == 1
-        ? FB_DARK_BLUE
-        : FB_PRIMARY;
+        ? FB_TEXT_COLOR_WHITE
+        : FB_TEXT_COLOR_WHITE;
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: FB_LIGHT_BLUE,
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomFont(
@@ -60,6 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: FB_LIGHT_BLUE,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         onTap: _onTappedBar,
@@ -72,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
           //ENHANCEMENT #3***** lab 2
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-        selectedItemColor: FB_PRIMARY,
+        selectedItemColor: FB_TEXT_COLOR_WHITE,
         currentIndex: _selectedIndex,
       ),
     );

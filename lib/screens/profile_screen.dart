@@ -53,7 +53,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             radius: 15,
                             backgroundColor: Colors.grey[100],
                             child: const Icon(
-                              Icons.edit,
+                              Icons.camera_alt,
                               size: 16,
                               color: Colors.black,
                             ),
@@ -224,6 +224,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             'belicanoma@students.national-u.edu.ph',
                           ),
                         ),
+                        Divider(),
+                        ListTile(
+                          leading: Icon(Icons.cake, color: FB_PRIMARY),
+                          title: Text('Birthday'),
+                          subtitle: Text('October 19, 2003'),
+                        ),
+                        Divider(),
                       ],
                     ),
                     GridView.count(
