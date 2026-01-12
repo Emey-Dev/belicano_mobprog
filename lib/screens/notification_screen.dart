@@ -1,7 +1,5 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/custom_font.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -19,61 +17,79 @@ class NotificationScreenState extends State<NotificationScreen> {
       color: Colors.white,
       child: ListView(
         children: [
-          notif.Notification(
+          notif.CustomInformation(
+            name: 'Mark Antonio A. Belicano',
+            post: 'Laboratory Activiy 4',
+            description: 'Merry New Year!',
+            icon: const Icon(Icons.party_mode),
+            profileImageUrl: 'mark.jpg',
+            atProfile: false,
+            date: 'December 17, 2025',
+            imageUrl: 'coco-grumpy.jpg',
+            numOfLikes: 5,
+          ),
+          Divider(),
+          notif.CustomInformation(
+            name: 'Emey Belicano',
+            post: 'Beysik',
+            description: 'Vacation Mode',
+            icon: const Icon(Icons.party_mode),
+            profileImageUrl: '',
+            atProfile: false,
+            date: 'December 17, 2025',
+            imageUrl: 'vacation.jpg',
+            numOfLikes: 5,
+          ),
+          Divider(),
+          notif.CustomInformation(
             name: 'Dave',
-            post: 'Tuna Party Invitation',
-            description: 'Looking forward to the next event!',
+            post: 'Dave the Diver',
+            description: 'Been Chilling!',
+            icon: const Icon(Icons.party_mode),
+            profileImageUrl: 'dave.jpg',
+            atProfile: false,
+            date: 'December 17, 2025',
+            imageUrl: 'dave-chilling.jpg',
+            numOfLikes: 5,
           ),
           Divider(),
-          notif.Notification(
+          notif.CustomInformation(
             name: 'Bancho',
-            post: 'Refill Your Food Supplies',
-            description: 'Fetch me some wasabi next time.',
+            post: 'Sushi is Life',
+            description: 'Wasabiiii!',
+            icon: const Icon(Icons.party_mode),
+            profileImageUrl: 'bancho.jpg',
+            atProfile: false,
+            date: 'December 17, 2025',
+            imageUrl: 'bancho-aura.webp',
+            numOfLikes: 5,
           ),
           Divider(),
-          notif.Notification(
+          notif.CustomInformation(
             name: 'Cobra',
-            post: 'Sushi Branch',
-            description: 'Are we earning more gold today?',
+            post: 'Gold is Life',
+            description: 'Merry New Year!',
+            icon: const Icon(Icons.party_mode),
+            profileImageUrl: 'cobra.webp',
+            atProfile: false,
+            date: 'December 17, 2025',
+            imageUrl: 'cobra-chilling.webp',
+            numOfLikes: 5,
           ),
           Divider(),
-          notif.Notification(
-            name: 'Yoshie',
-            post: 'Staff Recruitment',
-            description: 'Palnning tto hire more staff soon?',
+          notif.CustomInformation(
+            name: 'Sammy',
+            post: 'Music Time',
+            description: 'Check this Out!',
+            icon: const Icon(Icons.party_mode),
+            profileImageUrl: 'sammy.jpg',
+            atProfile: false,
+            date: 'December 17, 2025',
+            imageUrl: 'sammy-checkout.webp',
+            numOfLikes: 5,
           ),
           Divider(),
-          notif.Notification(name: 'Momo', post: 'Meow', description: 'Meow'),
-          Divider(),
-          notif.Notification(
-            name: 'Ellie',
-            post: 'For research purposes',
-            description: 'I need 5 more starfish samples.',
-          ),
-          Divider(),
-          notif.Notification(
-            name: 'Duff',
-            post: 'Weapon Upgrade Available',
-            description: 'Want me to craft something new for you?',
-          ),
-          Divider(),
-          notif.Notification(
-            name: 'Otto',
-            post: 'Crops',
-            description: 'Your crops are ready to harvest.',
-          ),
-          Divider(),
-          notif.Notification(
-            name: 'Dr.Bacon',
-            post: 'Sea People',
-            description: 'Have you seen any sea people lately?',
-          ),
-          Divider(),
-          notif.Notification(
-            name: 'Lois Crawford',
-            post: 'Sushi Branch',
-            description: 'The other branch is looking good.',
-          ),
+        
         ],
       ),
     );

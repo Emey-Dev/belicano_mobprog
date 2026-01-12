@@ -1,4 +1,4 @@
-import 'package:belicano_mobprog/widgets/notification.dart';
+import 'package:belicano_mobprog/widgets/custom_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:belicano_mobprog/constants.dart';
