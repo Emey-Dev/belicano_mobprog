@@ -1,4 +1,3 @@
-import 'package:belicano_mobprog/widgets/custom_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:belicano_mobprog/constants.dart';
@@ -8,7 +7,9 @@ import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_font.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  // Enhancement #3 - LabAct5 *****
+  final String username;
+  const HomeScreen({super.key, required this.username}); 
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -27,12 +28,12 @@ class _HomeScreenState extends State<HomeScreen> {
         : _selectedIndex == 1
         ? 'Notifications'
         //ENHANCEMENT #1***** lab 3
-        : 'Mark Antonio A. Belicano';
+        : widget.username;
     Color titleColor = _selectedIndex == 0
-        ? FB_TEXT_COLOR_WHITE
+        ? FB_GOLD
         : _selectedIndex == 1
-        ? FB_TEXT_COLOR_WHITE
-        : FB_TEXT_COLOR_WHITE;
+        ? FB_GOLD
+        : FB_GOLD;
 
     return Scaffold(
       appBar: AppBar(
@@ -48,10 +49,10 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[
+        children: <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          ProfileScreen(),
+          ProfileScreen(username: widget.username), // Enhancement #3 - LabAct5 *****
         ],
         onPageChanged: (page) {
           setState(() {
@@ -73,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
           //ENHANCEMENT #3***** lab 2
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-        selectedItemColor: FB_TEXT_COLOR_WHITE,
+        selectedItemColor: FB_GOLD,
         currentIndex: _selectedIndex,
       ),
     );

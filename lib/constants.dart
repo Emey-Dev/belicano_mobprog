@@ -10,3 +10,4 @@ const Color FB_TEXT_COLOR_WHITE = Color(0xFFe0f0fd);
 //ENHANCEMENT #5***** lab 2
 const Color FB_DARK_BLUE = Color(0xFF03122F);
 const Color FB_LIGHT_BLUE = Color.fromARGB(255, 11, 40, 98);
+const Color FB_GOLD = Color.fromARGB(255, 214, 147, 3);

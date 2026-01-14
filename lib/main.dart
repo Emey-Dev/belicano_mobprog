@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '/screens/home_screen.dart';
-import '/screens/newsfeed_screen.dart';
+import '/screens/register_screen.dart';
+import '/screens/detail_screen.dart';
+import '/screens/login_screen.dart';
 
-void main() => runApp(const BelicanoFacebook());
 
-class BelicanoFacebook extends StatelessWidget {
-  const BelicanoFacebook({super.key});
+void main() => runApp(const WillBook());
+
+class WillBook extends StatelessWidget {
+  const WillBook({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,10 +21,12 @@ class BelicanoFacebook extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Facebook Replication',
-          initialRoute: '/home',
+          initialRoute: '/login',
           routes: {
-            '/newsfeed': (context) => const NewsFeedScreen(),
-            '/home': (context) => const HomeScreen(),
+            '/home': (context) => const HomeScreen(username: ''),
+            '/detail': (context) => DetailScreen(),
+            '/login': (context) => const LogInScreen(),
+            '/register': (context) => const RegisterScreen(),
           },
         );
       },

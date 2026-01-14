@@ -6,7 +6,9 @@ import '../constants.dart';
 import '../widgets/post_card.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  // Enhancement #3 - LabAct5 *****
+  final String username;
+  const ProfileScreen({super.key, required this.username}); 
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -74,7 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     CustomFont(
                       // ENHANCEMENT #1***** lab 3
-                      text: 'Mark Antonio A. Belicano',
+                      text: widget.username, // Enhancement #3 - LabAct5 *****
                       fontSize: ScreenUtil().setSp(20),
                       color: Colors.black,
                       fontWeight: FontWeight.bold,

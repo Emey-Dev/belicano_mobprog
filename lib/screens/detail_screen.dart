@@ -46,7 +46,7 @@ class _DetailScreenState extends State<DetailScreen> {
         centerTitle: true,
         iconTheme: const IconThemeData(color: FB_TEXT_COLOR_WHITE),
         title: CustomFont(
-          text: widget.userName,
+          text: widget.userName, // Enhancement #3 - LabAct5 *****
           fontSize: ScreenUtil().setSp(20),
           fontWeight: FontWeight.bold,
           color: FB_TEXT_COLOR_WHITE,
