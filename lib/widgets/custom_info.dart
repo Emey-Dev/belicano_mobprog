@@ -1,5 +1,5 @@
 import 'package:belicano_mobprog/constants.dart';
-
+import 'package:cached_network_image/cached_network_image.dart';
 import '../widgets/custom_font.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -55,14 +55,28 @@ class CustomInformation extends StatelessWidget {
         child: Row(
           children: [
             //enhancement #2 - lab 4
-            (profileImageUrl == '')
-            ? const Icon(Icons.person, color: FB_DARK_BLUE)
-                : CircleAvatar(
-                    radius: ScreenUtil().setSp(15),
-                    backgroundImage: AssetImage(
-                      'assets/images/$profileImageUrl',
+            // NETWORK IMAGE NA SIYA
+            (profileImageUrl == '' || profileImageUrl == "N/A")
+                ? const Icon(Icons.person, color: FB_DARK_BLUE)
+                : CachedNetworkImage(
+                    imageUrl: profileImageUrl,
+                    imageBuilder: (context, imageProvider) => CircleAvatar(
+                      radius: ScreenUtil().setSp(15),
+                      backgroundImage: imageProvider,
+                    ),
+                    placeholder: (context, url) => SizedBox(
+                      width: 30.sp,
+                      height: 30.sp,
+                      child: const CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                    errorWidget: (context, url, error) => CircleAvatar(
+                      radius: ScreenUtil().setSp(15),
+                      backgroundColor: Colors.grey[200],
+                      child: Icon(Icons.error, size: 15.sp),
                     ),
                   ),
+                  // NETWORK IMAGE NA SIYA
+                  
             SizedBox(width: ScreenUtil().setWidth(10)),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

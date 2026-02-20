@@ -2,7 +2,7 @@ import 'package:belicano_mobprog/constants.dart';
 import '../widgets/custom_font.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/post_card.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class DetailScreen extends StatefulWidget {
   //LAB ACT 4 ENHANCEMENT #3
@@ -58,14 +58,28 @@ class _DetailScreenState extends State<DetailScreen> {
         child: SingleChildScrollView(
           child: Column(
             children: [
+              //ENHANCEMENT 3 - LABACT#6*****
+              // NETWORK IMAGE NA SIYA
               (widget.imageUrl == '' || widget.imageUrl == "N/A")
                   ? SizedBox(height: ScreenUtil().setHeight(0))
-                  : Image.asset(
-                      'assets/images/${widget.imageUrl}',
-                      height: 300,
-                      width: 500,
+                  : CachedNetworkImage(
+                      imageUrl: widget.imageUrl,
+                      height: 300.h,
+                      width: double.infinity,
                       fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        height: 300.h,
+                        color: Colors.grey[200],
+                        child: const Center(child: CircularProgressIndicator()),
+                      ),
+                      errorWidget: (context, url, error) => Container(
+                        height: 300.h,
+                        color: Colors.grey[200],
+                        child: const Icon(Icons.broken_image, size: 50),
+                      ),
                     ),
+                    // NETWORK IMAGE NA SIYA
+
               SizedBox(height: ScreenUtil().setHeight(20)),
               Container(
                 padding: EdgeInsets.symmetric(
@@ -74,14 +88,17 @@ class _DetailScreenState extends State<DetailScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
+                    //ENHANCEMENT 3 - LABACT#6*****
                     (widget.profileImageUrl == '' ||
                             widget.profileImageUrl == "N/A")
                         ? const Icon(Icons.person, color: FB_DARK_BLUE)
                         : CircleAvatar(
                             radius: ScreenUtil().setSp(25),
-                            backgroundImage: AssetImage(
-                              'assets/images/${widget.profileImageUrl}',
-                            ),
+                            backgroundColor: Colors
+                                .grey[200], 
+                            backgroundImage: NetworkImage(
+                              widget.profileImageUrl,
+                            ), 
                           ),
                     SizedBox(width: ScreenUtil().setWidth(10)),
                     Column(

@@ -234,7 +234,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 width: ScreenUtil().setWidth(10),
                 onSaved: null,
                 fontColor: null,
-                hintText: 'Mobile Num',
+                hintText: 'Mobile Number',
                 validator: (value) => null,
                 hintTextSize: ScreenUtil().setSp(15),
                 fontSize: ScreenUtil().setSp(15),

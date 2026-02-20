@@ -46,7 +46,7 @@ class _LogInScreenState extends State<LogInScreen> {
     }
 
     // Demo Credentials - Enhancement #2 - LabAct5  *****
-    const demoUsername = 'Emey Belicano';
+    const demoUsername = 'Mark Antonio Belicano';
     const demoPassword = 'Emey_19!';
 
     if (username != demoUsername || password != demoPassword) {
@@ -84,70 +84,74 @@ class _LogInScreenState extends State<LogInScreen> {
                   height: ScreenUtil().setHeight(40),
                   color: FB_DARK_PRIMARY,
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: ScreenUtil().setWidth(25),
-                  ),
-                  child: Column(
-                    children: [
-                      Image.asset(
-                        'assets/images/NUCCITLogo_Black.png',
-                        height: ScreenUtil().setHeight(200),
-                      ),
-                      SizedBox(height: ScreenUtil().setHeight(30)),
-                      CustomTextFormField(
-                        height: ScreenUtil().setHeight(10),
-                        width: ScreenUtil().setWidth(10),
-                        controller: usernameController,
-                        validator: (value) =>
-                            value!.isEmpty ? 'Enter your username' : null,
-                        onSaved: (value) => usernameController.text = value!,
-                        fontSize: ScreenUtil().setSp(15),
-                        fontColor: FB_DARK_PRIMARY,
-                        hintTextSize: ScreenUtil().setSp(15),
-                        hintText: 'Username',
-                      ),
-                      SizedBox(height: ScreenUtil().setHeight(10)),
-                      CustomTextFormField(
-                        height: ScreenUtil().setHeight(10),
-                        width: ScreenUtil().setWidth(10),
-                        controller: passwordController,
-                        isObscure:
-                            !_isPasswordVisible, // Enhancement #1 - LabAct5 *****
-                        validator: (value) =>
-                            value!.isEmpty ? 'Enter your password' : null,
-                        onSaved: (value) => passwordController.text = value!,
-                        fontSize: ScreenUtil().setSp(15),
-                        fontColor: FB_DARK_PRIMARY,
-                        hintTextSize: ScreenUtil().setSp(15),
-                        hintText: 'Password',
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _isPasswordVisible
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                          ),
-                          onPressed: () {
-                            setState(() {
-                              _isPasswordVisible = !_isPasswordVisible;
-                            });
-                          },
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: ScreenUtil().setWidth(25),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          'assets/images/Logo ni Emi.png',
+                          width: ScreenUtil().setHeight(250), // Big logo
+                          height: ScreenUtil().setHeight(250), // Big logo
                         ),
-                      ),
-                      SizedBox(height: ScreenUtil().setHeight(50)),
-                      CustomInkwellButton(
-                        onTap: () {
-                          if (_formKey.currentState!.validate()) {
-                            _formKey.currentState!.save();
-                            login(); // Enhancement #2 - LabAct5  *****
-                          }
-                        },
-                        height: ScreenUtil().setHeight(40),
-                        width: ScreenUtil().screenWidth,
-                        buttonName: 'Login',
-                        fontSize: ScreenUtil().setSp(15),
-                      ),
-                    ],
+                        SizedBox(height: ScreenUtil().setHeight(1)),
+                        CustomTextFormField(
+                          height: ScreenUtil().setHeight(10),
+                          width: ScreenUtil().setWidth(10),
+                          controller: usernameController,
+                          validator: (value) =>
+                              value!.isEmpty ? 'Enter your username' : null,
+                          onSaved: (value) => usernameController.text = value!,
+                          fontSize: ScreenUtil().setSp(15),
+                          fontColor: FB_DARK_PRIMARY,
+                          hintTextSize: ScreenUtil().setSp(15),
+                          hintText: 'Username',
+                        ),
+                        SizedBox(height: ScreenUtil().setHeight(5)),
+                        CustomTextFormField(
+                          height: ScreenUtil().setHeight(10),
+                          width: ScreenUtil().setWidth(10),
+                          controller: passwordController,
+                          isObscure:
+                              !_isPasswordVisible, // Enhancement #1 - LabAct5 *****
+                          validator: (value) =>
+                              value!.isEmpty ? 'Enter your password' : null,
+                          onSaved: (value) => passwordController.text = value!,
+                          fontSize: ScreenUtil().setSp(15),
+                          fontColor: FB_DARK_PRIMARY,
+                          hintTextSize: ScreenUtil().setSp(15),
+                          hintText: 'Password',
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _isPasswordVisible
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _isPasswordVisible = !_isPasswordVisible;
+                              });
+                            },
+                          ),
+                        ),
+                        SizedBox(height: ScreenUtil().setHeight(50)),
+                        CustomInkwellButton(
+                          onTap: () {
+                            if (_formKey.currentState!.validate()) {
+                              _formKey.currentState!.save();
+                              login(); // Enhancement #2 - LabAct5  *****
+                            }
+                          },
+                          height: ScreenUtil().setHeight(40),
+                          width: ScreenUtil().screenWidth,
+                          buttonName: 'Login',
+                          fontSize: ScreenUtil().setSp(15),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 Container(
@@ -160,7 +164,7 @@ class _LogInScreenState extends State<LogInScreen> {
                       Text(
                         'You do not have an account? ',
                         style: TextStyle(
-                          color: Colors.grey.shade200,
+                          color: const Color.fromARGB(255, 255, 255, 255),
                           fontSize: ScreenUtil().setSp(15),
                         ),
                       ),
